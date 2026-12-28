@@ -40,3 +40,17 @@
 - [快懂百科 · 凡人修仙传](https://www.baike.com/wikiid/7231817204039417871)
 - [百度百科 · 凡人修仙传](https://wapbaike.baidu.com/item/%E5%87%A1%E4%BA%BA%E4%BF%AE%E4%BB%99%E4%BC%A0/54139)
 - [起点中文网 · 凡人修仙传](https://book.qidian.com/info/107580)（正版阅读）
+
+## 人界 3D（mortal3d.html）
+
+《凡人修仙传》人界篇的可旋转 3D 世界地图，three.js（r149，已本地化，不依赖 CDN）。
+
+- 人界五大块陆地：天南 / 大晋 / 慕兰草原 / 天澜草原 / 天沙大陆 + 乱星海群岛
+- 19 个可点击地点：点开有原文里的「样子」、引文与出处章节
+- 「韩立路线」按钮：山边小村 → 七玄门 → 黄枫谷 → 天星城 → 虚天殿 → 落云宗 → 坠魔谷 → 昆吾山 → 飞升
+- 拖动旋转 / 滚轮缩放 / 重置视角 / 自动旋转
+- 深链：`mortal3d.html?place=tianxingcheng`、`mortal3d.html?route=1`
+
+文件：`mortal3d.html`、`mortal3d.js`、`data/mortal3d-data.js`、`vendor/three.min.js`。
+
+设定整理见 `WORLDVIEW.md`（三界结构与方位线索）、`PLACES.md`（原文里的「样子」）。
