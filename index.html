@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凡人修仙传 · 世界地图</title>
+<meta name="description" content="《凡人修仙传》世界地图：套娃同心圆结构，人界、灵界、仙界三界自内而外，界壁、空间节点与飞升之路，附三界单图详解。">
+<style>
+/* Hallmark · v2.0.0 · stamp: 凡人修仙传世界地图 · theme: 墨朱 (by request) · genre: editorial · job: 通览三界套娃结构与飞升 */
+/* critique: 界外是虚空（墨），世界是纸（羊皮纸圆盘），飞升是朱砂一道光击穿界壁；一界含万界，一眼看懂 */
+/* waive 38iii: 朱砂只用于「飞升」「界壁」与关键城池的注记，非标题强调 */
+
+:root {
+  /* 界外虚空 */
+  --void: #100e0c;
+  --void-2: #171310;
+  --paper: #ece5d6;
+  --paper-dim: #a89f8f;
+  --paper-faint: #6f6758;
+  --hairline: rgba(236, 229, 214, 0.14);
+
+  /* 信号色（暗底上用） */
+  --cinnabar: #d06048;
+  --mortal: #c9a35a;
+  --spirit: #7fb39a;
+  --immortal: #e06a4e;
+
+  /* 世界内部（羊皮纸） */
+  --ocean: #ece2c8;
+  --land: #f4ecd6;
+  --coast: #8a7350;
+  --ink: #2b2119;
+  --ink-2: #4a3b2a;
+  --ink-3: #8a7350;
+  --cin-ink: #b3402a;
+  --mortal-ink: #a06e2c;
+  --spirit-ink: #47705a;
+  --immortal-ink: #b3402a;
+
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  --measure: 62rem;
+}
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; }
+body {
+  overflow-x: clip;
+  margin: 0;
+  background: var(--void);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(var(--measure), calc(100% - 2rem)); margin-inline: auto; }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--hairline); }
+.nav .wrap { display: flex; align-items: baseline; justify-content: space-between; padding-block: 1rem; }
+.brand { font-family: var(--font-serif); font-size: 1.05rem; color: var(--paper); text-decoration: none; }
+.brand b { color: var(--cinnabar); font-weight: 600; }
+.nav-links { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+.nav-links a { color: var(--paper-dim); text-decoration: none; font-size: 0.92rem; }
+.nav-links a:hover { color: var(--paper); }
+a:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 3px; }
+
+/* hero */
+.hero { padding-block: 2.6rem 2rem; }
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.hero .lede { color: var(--paper-dim); max-width: 46rem; margin: 0 0 1.8rem; }
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem 1.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  background: var(--void-2);
+}
+.legend h2 { font-family: var(--font-serif); font-size: 1.02rem; margin: 0 0 0.5rem; font-weight: 600; }
+.legend .row { font-size: 0.88rem; color: var(--paper-dim); }
+.legend .row b { color: var(--paper); font-weight: 600; }
+.legend .key { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--paper-dim); }
+.legend .key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; }
+.dot.cin { background: var(--cinnabar); }
+.dot.mor { background: var(--mortal); }
+.dot.spi { background: var(--spirit); }
+
+/* section shell */
+section { padding-block: 1rem; }
+.sec-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: 1.6rem 0 0.9rem; }
+.sec-head .idx { font-family: var(--font-serif); color: var(--cinnabar); font-size: 0.9rem; }
+.sec-head h2 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; margin: 0; }
+.sec-head p { color: var(--paper-dim); font-size: 0.9rem; margin: 0; }
+
+/* ============ 同心圆总览 ============ */
+.overview { padding-block: 1.4rem; }
+.overview svg { display: block; width: 100%; height: auto; }
+
+/* ============ 单界地图（羊皮纸面板） ============ */
+.realm { padding-block: 0.6rem; }
+.realm-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: 1.4rem 0 0.7rem; }
+.realm-head .n { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; }
+.realm-head .en { color: var(--paper-faint); font-size: 0.9rem; }
+.realm-head .realms { margin-left: auto; color: var(--paper-dim); font-size: 0.9rem; }
+.realm.mortal .n { color: var(--mortal); }
+.realm.spirit .n { color: var(--spirit); }
+.realm.immortal .n { color: var(--immortal); }
+
+.map-card {
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--ocean);
+  overflow: clip;
+}
+.map-card svg { display: block; width: 100%; height: auto; }
+
+/* svg type */
+svg text { font-family: var(--font-serif); }
+.region { fill: var(--ink); font-size: 23px; font-weight: 600; letter-spacing: 0.12em; }
+.sea { fill: var(--ink-3); font-style: italic; font-size: 19px; letter-spacing: 0.16em; }
+.site { fill: var(--ink-2); font-size: 14px; }
+.site-dot { fill: var(--cin-ink); }
+.land { fill: var(--land); stroke: var(--coast); stroke-width: 2.2; }
+.coast { fill: none; stroke: var(--coast); stroke-width: 2.2; }
+.boundary { fill: none; stroke: var(--ink-3); stroke-width: 1.1; stroke-dasharray: 4 6; }
+.portal { fill: none; stroke: var(--cin-ink); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.compass { stroke: var(--ink-2); fill: none; stroke-width: 1.4; }
+
+/* 同心圆专用 */
+.rlabel { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.site2 { fill: var(--ink-2); font-size: 12px; }
+.realm-name { font-weight: 600; }
+.wall { fill: none; stroke: var(--cin-ink); stroke-width: 1.7; stroke-dasharray: 5 5; }
+.outer-edge { fill: none; stroke: var(--coast); stroke-width: 2.4; }
+.node { fill: var(--cinnabar); }
+.ray { fill: none; stroke: var(--cinnabar); stroke-width: 2; stroke-dasharray: 6 5; }
+.void-label { fill: var(--paper-faint); font-size: 14px; }
+
+footer { border-top: 1px solid var(--hairline); margin-top: 2.6rem; padding-block: 2.2rem; color: var(--paper-faint); font-size: 0.84rem; }
+footer .cols { display: flex; flex-wrap: wrap; gap: 0.6rem 3rem; justify-content: space-between; }
+footer a { color: var(--paper-dim); text-decoration: none; }
+footer a:hover { color: var(--paper); }
+.src { max-width: 46rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 620px) {
+  .realm-head .realms { margin-left: 0; width: 100%; }
+  .region { font-size: 16px; }
+  .sea { font-size: 14px; }
+  .rlabel { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">凡人修仙传<b>·</b>世界地图</a>
+    <ul class="nav-links">
+      <li><a href="#overview">三界总览</a></li>
+      <li><a href="#renjie">人界</a></li>
+      <li><a href="#lingjie">灵界</a></li>
+      <li><a href="#xianjie">仙界</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>凡人修仙传 · 世界地图</h1>
+    <p class="lede">三界像洋葱一样套在一起：人界最内最小，灵界居中（内含上千个人界），仙界最外最大（内含无数灵界）。界壁是一圈圈圆环，飞升是朱砂一道光击穿界壁。</p>
+    <div class="legend">
+      <div>
+        <h2>十四境界</h2>
+        <div class="row"><b>人界</b> · 炼气 → 筑基 → 结丹 → 元婴 → 化神</div>
+        <div class="row"><b>灵界</b> · 炼虚 → 合体 → 大乘 → 渡劫</div>
+        <div class="row"><b>仙界</b> · 真仙 → 金仙 → 太乙 → 大罗 → 道祖</div>
+      </div>
+      <div>
+        <h2>图例</h2>
+        <div class="key">
+          <span><i class="dot cin"></i>飞升 / 空间节点</span>
+          <span style="color:var(--cinnabar)">-- -- 界壁</span>
+          <span><i class="dot mor"></i>人界</span>
+          <span><i class="dot spi"></i>灵界</span>
+          <span><i class="dot cin"></i>仙界</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 三界总览（套娃同心圆） ================= -->
+  <section class="overview" id="overview">
+    <div class="sec-head">
+      <span class="idx">总览</span>
+      <h2>三界 · 套娃结构</h2>
+      <p>自内而外：人界 → 灵界 → 仙界。虚线圆环即界壁，朱砂光线即飞升破界。</p>
+    </div>
+    <svg viewBox="0 0 1000 1000" role="img" aria-label="三界同心圆总览图">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--cinnabar)"/>
+        </marker>
+      </defs>
+
+      <!-- 三界羊皮纸盘（外→内叠放） -->
+      <circle cx="500" cy="500" r="460" fill="var(--ocean)"/>
+      <circle cx="500" cy="500" r="320" fill="var(--ocean)"/>
+      <circle cx="500" cy="500" r="180" fill="var(--ocean)"/>
+
+      <!-- ===== 人界（最内圆盘，r<180） ===== -->
+      <text class="realm-name" x="500" y="512" text-anchor="middle" font-size="28" fill="var(--mortal-ink)">人界</text>
+      <ellipse cx="500" cy="436" rx="38" ry="24" class="land"/>
+      <text class="rlabel" x="500" y="441" text-anchor="middle">大晋</text>
+      <ellipse cx="500" cy="590" rx="32" ry="22" class="land"/>
+      <text class="rlabel" x="500" y="595" text-anchor="middle">天南</text>
+      <ellipse cx="422" cy="500" rx="22" ry="32" class="land"/>
+      <text class="rlabel" x="398" y="505" text-anchor="end">幕兰草原</text>
+      <circle class="site-dot" cx="586" cy="492" r="3.5"/>
+      <circle class="site-dot" cx="608" cy="522" r="3"/>
+      <text class="rlabel" x="592" y="545" text-anchor="middle">乱星海</text>
+      <circle class="site-dot" cx="500" cy="572" r="3"/>
+      <text class="site2" x="512" y="576">越国·韩立</text>
+
+      <!-- ===== 灵界（中环，180<r<320） ===== -->
+      <text class="realm-name" x="500" y="208" text-anchor="middle" font-size="26" fill="var(--spirit-ink)">灵界</text>
+      <ellipse cx="265" cy="414" rx="58" ry="40" transform="rotate(-30 265 414)" class="land"/>
+      <text class="rlabel" x="265" y="420" text-anchor="middle">风元大陆</text>
+      <ellipse cx="735" cy="415" rx="50" ry="34" transform="rotate(18 735 415)" class="land"/>
+      <text class="rlabel" x="735" y="421" text-anchor="middle">雷鸣大陆</text>
+      <ellipse cx="500" cy="758" rx="40" ry="26" class="land"/>
+      <text class="rlabel" x="500" y="762" text-anchor="middle">血天大陆</text>
+      <circle class="site-dot" cx="240" cy="440" r="3"/>
+      <text class="site2" x="222" y="462" text-anchor="middle">天渊城</text>
+      <circle class="site-dot" cx="718" cy="392" r="2.6"/>
+      <text class="site2" x="702" y="384" text-anchor="middle">角蚩族</text>
+      <circle class="site-dot" cx="756" cy="440" r="2.6"/>
+      <text class="site2" x="772" y="444">海王族</text>
+      <circle class="portal" cx="222" cy="662" r="14"/>
+      <text class="site2" x="222" y="692" text-anchor="middle" fill="var(--cin-ink)">魔界</text>
+
+      <!-- ===== 仙界（外环，320<r<460） ===== -->
+      <text class="realm-name" x="500" y="895" text-anchor="middle" font-size="26" fill="var(--immortal-ink)">仙界</text>
+      <ellipse cx="500" cy="120" rx="56" ry="38" class="land"/>
+      <text class="rlabel" x="500" y="124" text-anchor="middle">中土仙域</text>
+      <ellipse cx="225" cy="225" rx="48" ry="32" transform="rotate(42 225 225)" class="land"/>
+      <text class="rlabel" x="225" y="230" text-anchor="middle">北寒仙域</text>
+      <ellipse cx="884" cy="432" rx="44" ry="32" transform="rotate(-15 884 432)" class="land"/>
+      <text class="rlabel" x="884" y="438" text-anchor="middle">金源仙域</text>
+      <circle class="site-dot" cx="500" cy="120" r="3.4"/>
+      <text class="site2" x="514" y="124">天庭</text>
+      <circle class="site-dot" cx="218" cy="220" r="2.6"/>
+      <text class="site2" x="202" y="212" text-anchor="middle">北寒仙宫</text>
+      <circle class="site-dot" cx="884" cy="444" r="2.6"/>
+      <text class="site2" x="896" y="448">百造宗</text>
+      <!-- 小仙域散点 -->
+      <circle class="site-dot" cx="140" cy="720" r="2.4" opacity="0.5"/>
+      <circle class="site-dot" cx="205" cy="830" r="2.4" opacity="0.5"/>
+      <circle class="site-dot" cx="845" cy="700" r="2.4" opacity="0.5"/>
+      <circle class="site-dot" cx="895" cy="560" r="2.4" opacity="0.5"/>
+      <circle class="site-dot" cx="150" cy="320" r="2.4" opacity="0.5"/>
+      <text class="void-label" x="160" y="560" text-anchor="middle">诸小仙域</text>
+
+      <!-- ===== 界壁（圆环） ===== -->
+      <circle class="wall" cx="500" cy="500" r="180"/>
+      <circle class="wall" cx="500" cy="500" r="320"/>
+      <circle class="outer-edge" cx="500" cy="500" r="460"/>
+
+      <!-- ===== 飞升 ===== -->
+      <!-- 人界 → 灵界（顶部破 r=180 界壁） -->
+      <circle class="node" cx="500" cy="320" r="4"/>
+      <line class="ray" x1="500" y1="362" x2="500" y2="266" marker-end="url(#arrow)"/>
+      <text class="void-label" x="518" y="300">飞升</text>
+      <text class="void-label" x="474" y="342" text-anchor="end">界壁</text>
+
+      <!-- 灵界 → 仙界（右上破 r=320 界壁） -->
+      <circle class="node" cx="726" cy="274" r="4"/>
+      <line class="ray" x1="691" y1="309" x2="762" y2="238" marker-end="url(#arrow)"/>
+      <text class="void-label" x="762" y="306">飞升</text>
+      <text class="void-label" x="700" y="306" text-anchor="end">界壁</text>
+    </svg>
+  </section>
+
+  <!-- ================= 人界 ================= -->
+  <section class="realm mortal" id="renjie">
+    <header class="realm-head">
+      <span class="n">人界</span>
+      <span class="en">Mortal Realm</span>
+      <span class="realms">下境界 · 炼气至化神</span>
+    </header>
+    <figure class="map-card">
+      <svg viewBox="0 0 1000 640" role="img" aria-label="人界地图">
+        <rect class="ocean" width="1000" height="640" fill="var(--ocean)"/>
+        <path class="land" d="M132 132 C152 96 196 78 240 86 C288 94 330 72 386 78 C440 84 482 62 526 88 C566 110 586 140 576 176 C568 206 586 226 578 258 C572 288 590 312 582 342 C576 372 540 398 500 392 C462 386 440 408 406 402 C372 396 352 372 330 368 C302 363 288 338 268 330 C242 320 228 292 212 275 C190 252 178 222 172 195 C166 168 142 160 132 132 Z"/>
+        <path class="land" d="M782 448 C812 436 850 436 872 452 C900 470 900 500 884 520 C866 540 826 544 802 534 C778 524 762 500 762 478 C762 464 770 454 782 448 Z"/>
+        <path class="land" d="M500 452 C520 444 538 448 534 468 C530 486 506 488 498 472 C494 462 494 456 500 452 Z"/>
+        <path class="land" d="M590 512 C610 504 628 508 624 526 C620 542 598 544 590 530 C586 522 586 516 590 512 Z"/>
+        <path class="land" d="M452 500 C468 494 480 498 478 512 C476 524 458 526 452 516 C448 508 448 504 452 500 Z"/>
+        <path class="land" d="M676 206 C690 198 702 202 700 214 C698 226 682 228 674 218 C668 210 668 210 676 206 Z"/>
+        <path class="land" d="M724 252 C736 246 746 250 744 260 C742 270 730 272 724 264 C720 258 720 256 724 252 Z"/>
+        <path class="boundary" d="M200 150 C220 180 210 210 230 240"/>
+        <path class="boundary" d="M300 120 C315 160 305 200 320 240"/>
+        <path class="boundary" d="M340 290 C400 285 460 292 520 286"/>
+        <text class="region" x="430" y="130">大晋</text>
+        <text class="region" x="200" y="120">天澜草原</text>
+        <text class="region" x="245" y="220">幕兰草原</text>
+        <text class="region" x="432" y="340">天南</text>
+        <text class="region" x="818" y="495">天沙大陆</text>
+        <text class="sea" x="700" y="250">五龙海</text>
+        <text class="sea" x="575" y="570">乱星海</text>
+        <text class="sea" x="130" y="580">无边海</text>
+        <circle class="site-dot" cx="430" cy="300" r="5"/>
+        <text class="site" x="440" y="296">越国 · 韩立故乡</text>
+        <circle class="site-dot" cx="390" cy="345" r="4"/>
+        <text class="site" x="398" y="341">七玄门</text>
+        <circle class="site-dot" cx="455" cy="360" r="4"/>
+        <text class="site" x="463" y="356">黄枫谷</text>
+        <circle class="site-dot" cx="472" cy="385" r="4"/>
+        <text class="site" x="480" y="381">落云宗</text>
+        <circle class="site-dot" cx="516" cy="466" r="4"/>
+        <text class="site" x="524" y="462">天星城</text>
+        <circle class="site-dot" cx="610" cy="524" r="4"/>
+        <text class="site" x="618" y="520">虚天殿</text>
+        <g class="compass" transform="translate(900,92)">
+          <circle r="34"/><circle r="22"/>
+          <path d="M0 -34 L0 34 M-34 0 L34 0"/>
+          <path d="M0 -20 L6 0 L0 20 L-6 0 Z" fill="var(--ink-2)" stroke="none"/>
+        </g>
+        <text class="sea" x="900" y="150" text-anchor="middle">北</text>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- ================= 灵界 ================= -->
+  <section class="realm spirit" id="lingjie">
+    <header class="realm-head">
+      <span class="n">灵界</span>
+      <span class="en">Spirit Realm</span>
+      <span class="realms">中境界 · 炼虚至渡劫</span>
+    </header>
+    <figure class="map-card">
+      <svg viewBox="0 0 1000 640" role="img" aria-label="灵界地图">
+        <rect class="ocean" width="1000" height="640" fill="var(--ocean)"/>
+        <path class="land" d="M80 140 C110 110 160 96 210 108 C260 120 300 100 350 112 C400 124 432 160 430 200 C428 240 444 270 438 310 C432 350 442 392 432 432 C422 470 382 500 332 494 C282 488 252 460 232 440 C202 412 182 380 172 350 C158 312 152 270 150 230 C148 190 132 172 80 140 Z"/>
+        <path class="land" d="M540 140 C580 116 650 108 710 120 C770 132 820 120 858 140 C890 158 892 196 884 230 C876 264 884 290 876 320 C868 350 840 372 800 370 C760 368 730 350 712 330 C690 306 680 276 668 250 C652 218 620 196 580 180 C556 168 540 156 540 140 Z"/>
+        <path class="land" d="M430 480 C456 466 500 464 520 478 C540 492 538 520 516 532 C494 544 460 542 440 528 C424 514 420 494 430 480 Z"/>
+        <circle class="portal" cx="122" cy="128" r="20"/>
+        <text class="site" x="122" y="170" text-anchor="middle" fill="var(--cin-ink)">魔界</text>
+        <text class="region" x="262" y="300">风元大陆</text>
+        <text class="region" x="700" y="250">雷鸣大陆</text>
+        <text class="region" x="483" y="512">血天大陆</text>
+        <circle class="site-dot" cx="356" cy="304" r="4"/>
+        <text class="site" x="364" y="300">天渊城</text>
+        <circle class="site-dot" cx="240" cy="250" r="3.5"/>
+        <text class="site" x="248" y="246">人族</text>
+        <circle class="site-dot" cx="300" cy="210" r="3.5"/>
+        <text class="site" x="308" y="206">妖族</text>
+        <circle class="site-dot" cx="210" cy="330" r="3.5"/>
+        <text class="site" x="218" y="326">木族</text>
+        <circle class="site-dot" cx="680" cy="210" r="3.5"/>
+        <text class="site" x="688" y="206">角蚩族</text>
+        <circle class="site-dot" cx="760" cy="280" r="3.5"/>
+        <text class="site" x="768" y="276">海王族</text>
+        <circle class="portal" cx="204" cy="452" r="16"/>
+        <text class="site" x="204" y="492" text-anchor="middle">广寒界</text>
+        <circle class="portal" cx="392" cy="430" r="14"/>
+        <text class="site" x="392" y="468" text-anchor="middle">地渊</text>
+        <text class="site" x="130" y="300" text-anchor="end">阴冥之地</text>
+        <g class="compass" transform="translate(930,560)">
+          <circle r="26"/>
+          <path d="M0 -26 L0 26 M-26 0 L26 0"/>
+          <path d="M0 -14 L5 0 L0 14 L-5 0 Z" fill="var(--ink-2)" stroke="none"/>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- ================= 仙界 ================= -->
+  <section class="realm immortal" id="xianjie">
+    <header class="realm-head">
+      <span class="n">仙界</span>
+      <span class="en">Immortal Realm</span>
+      <span class="realms">上境界 · 真仙至道祖</span>
+    </header>
+    <figure class="map-card">
+      <svg viewBox="0 0 1000 640" role="img" aria-label="仙界地图">
+        <rect class="ocean" width="1000" height="640" fill="var(--ocean)"/>
+        <path class="land" d="M360 128 C402 110 452 104 504 112 C556 120 604 110 636 128 C660 146 660 178 646 198 C632 218 592 222 548 216 C504 210 458 214 418 206 C388 199 376 174 376 152 C376 138 372 132 360 128 Z"/>
+        <path class="land" d="M380 270 C410 250 460 244 500 254 C540 264 580 254 620 270 C652 288 656 324 648 360 C640 396 648 428 640 460 C632 490 596 508 552 504 C508 500 470 482 448 460 C424 436 410 408 404 380 C398 352 390 316 380 270 Z"/>
+        <path class="land" d="M682 250 C722 236 782 238 822 254 C854 270 856 310 842 338 C828 364 788 376 746 372 C710 368 682 348 674 322 C668 298 670 272 682 250 Z"/>
+        <circle class="site-dot" cx="220" cy="180" r="3" opacity="0.5"/>
+        <circle class="site-dot" cx="250" cy="360" r="3" opacity="0.5"/>
+        <circle class="site-dot" cx="180" cy="470" r="3" opacity="0.5"/>
+        <circle class="site-dot" cx="320" cy="520" r="3" opacity="0.5"/>
+        <circle class="site-dot" cx="900" cy="180" r="3" opacity="0.5"/>
+        <circle class="site-dot" cx="880" cy="420" r="3" opacity="0.5"/>
+        <circle class="site-dot" cx="760" cy="500" r="3" opacity="0.5"/>
+        <text class="region" x="478" y="156">北寒仙域</text>
+        <text class="region" x="480" y="368">中土仙域</text>
+        <text class="region" x="770" y="312">金源仙域</text>
+        <circle class="site-dot" cx="500" cy="300" r="5"/>
+        <text class="site" x="510" y="296">天庭</text>
+        <circle class="site-dot" cx="470" cy="128" r="4"/>
+        <text class="site" x="478" y="124">北寒仙宫</text>
+        <circle class="site-dot" cx="548" cy="176" r="4"/>
+        <text class="site" x="556" y="172">轮回殿</text>
+        <circle class="site-dot" cx="784" cy="330" r="4"/>
+        <text class="site" x="792" y="326">百造宗</text>
+        <text class="sea" x="150" y="250" text-anchor="middle">灰域</text>
+        <text class="sea" x="905" y="300" text-anchor="middle">魔域</text>
+        <text class="sea" x="500" y="600" text-anchor="middle">三十六域 · 诸小仙域</text>
+        <g class="compass" transform="translate(930,90)">
+          <circle r="28"/>
+          <path d="M0 -28 L0 28 M-28 0 L28 0"/>
+          <path d="M0 -16 L5 0 L0 16 L-5 0 Z" fill="var(--ink-2)" stroke="none"/>
+        </g>
+        <text class="sea" x="930" y="134" text-anchor="middle">北</text>
+      </svg>
+    </figure>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div class="src">
+      <p>设定整理自公开资料：<a href="https://www.baike.com/wikiid/7231817204039417871">快懂百科</a>、<a href="https://wapbaike.baidu.com/item/%E5%87%A1%E4%BA%BA%E4%BF%AE%E4%BB%99%E4%BC%A0/54139">百度百科</a>、<a href="https://book.qidian.com/info/107580">起点中文网</a>等。正版阅读请至起点 / 微信读书。</p>
+    </div>
+    <div>示意地图 · 未按真实尺度 · 仅供个人学习研究。</div>
+  </div>
+</footer>
+
+</body>
+</html>
